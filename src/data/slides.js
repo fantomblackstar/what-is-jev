@@ -1,0 +1,147 @@
+import { benchmarks } from "./benchmarks.js";
+
+const metadata = [
+  {
+    section: "A new kind of model",
+    title: "Jev: AI That Makes Decisions, Not Text",
+    kind: "hero",
+    source: "typesafe",
+  },
+  {
+    section: "The people behind the model",
+    title: "Who Created Jev?",
+    kind: "founder",
+  },
+  {
+    section: "The idea",
+    title: "Why Do We Need Jev?",
+    kind: "workflows",
+    source: "typesafe",
+  },
+  {
+    section: "Under the hood",
+    title: "How Jev Works Behind the Scenes",
+    kind: "architecture",
+    source: "typesafe",
+  },
+  {
+    section: "The interface",
+    title: "Jev's Three Decision Types",
+    kind: "types",
+    source: "typesafe",
+  },
+  {
+    section: "01 / Speed",
+    title: "Speed: Jev vs. Traditional LLMs",
+    kind: "chart",
+    note: "Median end-to-end request latency. 791 decisions tested through OpenRouter.",
+    source: "benchmark",
+    benchmark: "slide6",
+  },
+  {
+    section: "02 / Predictability",
+    title: "Latency Stability",
+    kind: "chart",
+    note: "P95 describes the latency threshold for 95% of requests. Same independent 791-decision benchmark.",
+    source: "benchmark",
+    benchmark: "slide7",
+  },
+  {
+    section: "03 / Cost",
+    title: "Cost: Simple Decisions",
+    kind: "chart",
+    source: "benchmark",
+    benchmark: "slide8",
+  },
+  {
+    section: "04 / Cost at scale",
+    title: "Cost: Complex Classification",
+    kind: "chart",
+    note: "231 labeled Banking77 examples. Independent benchmark.",
+    source: "benchmark",
+    benchmark: "slide9",
+  },
+  {
+    section: "05 / Accuracy",
+    title: "Accuracy: Simple Classification",
+    kind: "chart",
+    note: "160 labeled test cases. Jev was faster and cheaper in these tasks, but not always more accurate.",
+    source: "benchmark",
+    benchmark: "slide10",
+  },
+  {
+    section: "06 / Accuracy at scale",
+    title: "Accuracy: 77 Categories",
+    kind: "chart",
+    note: "Independent Banking77 test. 231 labeled examples.",
+    source: "benchmark",
+    benchmark: "slide11",
+  },
+  {
+    section: "07 / Safety classification",
+    title: "Accuracy: Prompt Injection Detection",
+    kind: "chart",
+    note: "400 labeled examples. Classification alone is not a sufficient security boundary.",
+    source: "benchmark",
+    benchmark: "slide12",
+  },
+  {
+    section: "The tradeoff",
+    title: "Where Traditional LLMs Are Better",
+    kind: "judge",
+    source: "judge",
+    note: "88 short-answer judgments and 50 expert-rated summaries. Correlation with expert ratings: higher is better.",
+  },
+  {
+    section: "Example 01 / Customer support",
+    title: "Example 1: Customer Support Routing",
+    kind: "support",
+    note: "Illustrative example. Decisions and probabilities are examples, not measured results.",
+  },
+  {
+    section: "Example 02 / Real-time interaction",
+    title: "Example 2: Jev Playing Doom",
+    kind: "doom",
+    source: "typesafe",
+    note: "TypeSafe-reported demo speed and cost; not independently verified benchmarks. A traditional scripted Doom bot may play better.",
+  },
+  {
+    section: "The wider landscape",
+    title: "OpenAI Introduces Its Own Decision AI",
+    kind: "openai",
+    source: "openai",
+  },
+  {
+    section: "Example 03 / Driving decisions",
+    title: "Example 3: AI Driving Decisions",
+    kind: "driving",
+    source: "openai",
+    note: "Local interactive recreation inspired by the reference demo. Simulated probabilities, not live API predictions or a certified autonomous-driving system.",
+  },
+  {
+    section: "Example 04 / Document classification",
+    title: "Example 4: Document Classification",
+    kind: "document",
+    source: "openai",
+    note: "Local interactive recreation using three fictional documents. Classification probabilities are simulated, not live API predictions.",
+  },
+  {
+    section: "Choosing the right tool",
+    title: "When Should We Use Jev?",
+    kind: "usecases",
+  },
+  {
+    section: "Three things to remember",
+    title: "Jev Doesn't Replace LLMs. It Complements Them.",
+    kind: "closing",
+  },
+  {
+    section: "Questions & discussion",
+    title: "Thank you for watching",
+    kind: "thank-you",
+  },
+];
+
+export const slides = metadata.map((slide) =>
+  slide.benchmark ? { ...slide, ...benchmarks[slide.benchmark] } : slide,
+);
